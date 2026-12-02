@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Lesspipe filter.
 # Only attempt to render better than lesspipe's defaults
@@ -19,9 +19,10 @@ has_cmd() {
   done
 }
 
-# Map batcat to bat
+# Map batcat (Debian's name for bat) to bat. A function, not an alias: bash
+# doesn't expand aliases in scripts. command -v (in has_cmd) finds functions too.
 if ! has_cmd bat && has_cmd batcat; then
-  alias bat=batcat
+  bat() { batcat "$@"; }
 fi
 
 # Set $COLUMNS and $LINES from FZF preview size or terminal size

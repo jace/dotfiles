@@ -12,3 +12,8 @@ Parent=FALLBACK/
 RemoteTabTitleFormat=%w
 # No margin marks for the prompt marks (OSC 133) some shell integrations send
 SemanticHints=0
+
+[Scrolling]
+# No blue strip in the left margin marking lines that just scrolled into view:
+# it lingers on the prompt line and gets stuck in full-screen programs
+HighlightScrolledLines=false

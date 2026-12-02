@@ -38,23 +38,27 @@ Library
 .iterm2_shell_integration.zsh
 {{ end }}
 
+# Tool configs only where that tool is installed
+
 {{ if not (lookPath "tmux") }}
 # No tmux here: skip its config and the plugins chezmoi would otherwise clone
 .config/tmux
 .config/tmux/**
 {{ end }}
 
-# Terminal configs only where that terminal is installed (on macOS the app may
-# not be on PATH)
 {{ if not (lookPath "konsole") }}
 .local/share/konsole
 .local/share/konsole/**
 {{ end }}
-{{ if not (or (lookPath "kitty") (stat "/Applications/kitty.app")) }}
+
+# The app bundle is checked only on macOS: elsewhere (Termux under Termux:X11
+# included) the terminal is on PATH, and stat on a missing root folder can fail
+{{ if not (or (lookPath "kitty") (and (eq .chezmoi.os "darwin") (stat "/Applications/kitty.app"))) }}
 .config/kitty
 .config/kitty/**
 {{ end }}
-{{ if not (or (lookPath "ghostty") (stat "/Applications/Ghostty.app")) }}
+
+{{ if not (or (lookPath "ghostty") (and (eq .chezmoi.os "darwin") (stat "/Applications/Ghostty.app"))) }}
 .config/ghostty
 .config/ghostty/**
 Library/Application Support/com.mitchellh.ghostty
